@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тестування: Аерогенні інфекції (1-120)</title>
+    <title>Тестування: Аерогенні інфекції (Повний курс)</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: #f0f2f5;
             color: #1c1e21;
             margin: 0;
-            padding: 15px;
+            padding: 10px;
             display: flex;
             justify-content: center;
+            align-items: center; /* Центрування по вертикалі */
             min-height: 100vh;
         }
 
@@ -23,7 +24,8 @@
             width: 100%;
             max-width: 650px;
             overflow: hidden;
-            align-self: flex-start;
+            display: flex;
+            flex-direction: column;
         }
 
         #quiz-header {
@@ -35,7 +37,14 @@
         #question-counter { font-size: 0.85em; opacity: 0.9; margin-bottom: 4px; }
         #question-text { font-size: 1.15em; font-weight: 600; line-height: 1.4; }
 
-        #options-container { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+        #options-container { 
+            padding: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px;
+            max-height: 60vh; /* Обмеження висоти для довгих списків варіантів */
+            overflow-y: auto; 
+        }
 
         .option-item {
             display: flex;
@@ -45,14 +54,11 @@
             padding: 14px;
             cursor: pointer;
             transition: all 0.1s ease;
-            -webkit-tap-highlight-color: transparent; /* Прибирає синій спалах на айфоні */
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Миттєва реакція на натискання */
         .option-item:active { transform: scale(0.98); background-color: #f0f2f5; }
-
         .option-item.selected { border-color: #007bff; background-color: #e7f3ff; }
-
         .option-item.correct { border-color: #28a745; background-color: #d4edda; color: #155724; }
         .option-item.incorrect { border-color: #dc3545; background-color: #f8d7da; color: #721c24; }
 
@@ -61,7 +67,7 @@
             height: 20px;
             margin-right: 15px;
             flex-shrink: 0;
-            pointer-events: none; /* Щоб клік проходив крізь інпут на батьківський блок */
+            pointer-events: none;
         }
 
         .option-item label {
@@ -87,7 +93,6 @@
             cursor: pointer;
             background-color: #007bff;
             color: white;
-            transition: opacity 0.2s;
         }
 
         .nav-button:disabled { background-color: #bcc0c4; cursor: not-allowed; }
@@ -95,8 +100,8 @@
         .res-correct { color: #28a745; }
         .res-wrong { color: #dc3545; }
 
-        .result-item { padding: 15px; border-bottom: 1px solid #eee; }
-        #result-container { display: none; padding: 20px; }
+        .result-item { padding: 15px; border-bottom: 1px solid #eee; font-size: 0.9em; }
+        #result-container { display: none; padding: 20px; max-height: 90vh; overflow-y: auto; }
     </style>
 </head>
 <body>
@@ -114,7 +119,7 @@
     </div>
 
     <div id="result-container">
-        <h2>Результат</h2>
+        <h2>Результат підготовки</h2>
         <div id="score-text"></div>
         <div id="error-review"></div>
         <button class="nav-button" onclick="location.reload()" style="width:100%; margin-top:20px;">Почати знову</button>
@@ -245,7 +250,73 @@
             { question: "118. Назофарингіт передує генералізації:", options: { a: "завжди", b: "у 30% хворих", c: "ні" }, correct: ["b"] },
             { question: "119. Генералізовані форми менінгокока:", options: { a: "менінгіт", b: "менінгококцемія", c: "назофарингіт" }, correct: ["a", "b"] },
             { question: "120. Зірчастий висип на тулубі і ногах:", options: { a: "менінгіт", b: "менінгококцемія", c: "назофарингіт" }, correct: ["b"] }
+            { question: "121. Характер висипу при менінгококовій інфкеції:", options: { a: "пустульозний", b: "поліморфний, геморагічний", c: "розеольозно-папул", d: "дрібнокрап" }, correct: ["b"] },
+            { question: "122. Гіперестезія при менінгококовому менінгіті:", options: { a: "не характерні", b: "рідко", c: "типові ознаки, часто" }, correct: ["c"] },
+            { question: "123. Ригідність м'язів потилиці при менінгітах:", options: { a: "відсутня", b: "іноді", c: "виражена практично завжди" }, correct: ["c"] },
+            { question: "124. До рідких форм менінгококової інфекції відносяться:", options: { a: "менінгоенцефаліт", b: "артрит", c: "іридіоцикліт", d: "пневмонія" }, correct: ["b", "c", "d"] },
+            { question: "125. Чи характерні нейтрофільний лейкоцитоз та підвищення ШОЕ:", options: { a: "так", b: "рідко", c: "ні" }, correct: ["a"] },
+            { question: "126. Де шукати менінгокок:", options: { a: "кров", b: "ліквор", c: "внутрішньоклітинно", d: "міжклітинно" }, correct: ["a", "b", "c", "d"] },
+            { question: "127. Ліквор опалесцуючий, цитоз 350, фібринозна плівка:", options: { a: "туберкульозний менінгіт", b: "вірусний", c: "гнійний" }, correct: ["a"] },
+            { question: "128. Шок при менінгококовій інфекції:", options: { a: "ні", b: "ІТШ при сепсисі", c: "анафілактичний" }, correct: ["b"] },
+            { question: "129. Чи може розвиватися енцефаліт при менінгококовому менінгіті:", options: { a: "так", b: "ні" }, correct: ["a"] },
+            { question: "130. Найбільш грізне ускладнення при менінгококцемії:", options: { a: "кровотечі", b: "некрози", c: "синдром Уотерхауза-Фрідеріксона" }, correct: ["c"] },
+            { question: "131. Раннє порушення свідомості при менінгіті:", options: { a: "немає значення", b: "несприятливий кінець", c: "важкий процес" }, correct: ["c", "b"] },
+            { question: "132. Добова доза пеніциліну при менінгоенцефаліті:", options: { a: "200 тис", b: "300-400 тис", c: "500 тис - 1 млн ОД/кг" }, correct: ["c"] },
+            { question: "133. Чи знижується доза антибіотиків в процесі лікування:", options: { a: "так", b: "не можна знижувати" }, correct: ["b"] },
+            { question: "134. Напівсинтетичний пеніцилін вибору:", options: { a: "метицилін", b: "ампіцилін", c: "оксацилін" }, correct: ["b"] },
+            { question: "135. Антибіотик вибору при ІТШ:", options: { a: "пеніцилін", b: "левоміцетину сукцинат" }, correct: ["b"] },
+            { question: "136. При менінгококцемії з ІТШ необхідно, крім:", options: { a: "антибіотики", b: "преднізолон 30 мг/кг", c: "реополіглюкін" }, correct: ["c"] },
+            { question: "137. На догоспітальному етапі при ІТШ ввести:", options: { a: "кортикостероїди", b: "лазікс", c: "маннітол" }, correct: ["a"] },
+            { question: "138. При набряку мозку застосовують все, крім:", options: { a: "лазікс", b: "дексазон", c: "сечовина" }, correct: ["c"] },
+            { question: "139. Дифтерійний круп у дорослих, крім:", options: { a: "гострий початок", b: "афонія", c: "слабка інтоксикація" }, correct: ["a"] },
+            { question: "140. Дифтерійний круп, крім:", options: { a: "тахікардія", b: "експіраторна задишка", c: "афонія" }, correct: ["a", "b"] },
+            { question: "141. Найчастіша причина крупу:", options: { a: "грип", b: "парагрип", c: "аденовірус" }, correct: ["b"] },
+            { question: "142. Терапія бронхообструкції ГРВІ, крім:", options: { a: "муколітики", b: "масивна інфузія", c: "бронхолітики" }, correct: ["b"] },
+            { question: "143. 60-р жінка, кашель, зміни на РГ після ГРВІ:", options: { a: "Chlamydia", b: "H. influenzae", c: "S. pneumoniae" }, correct: ["c"] },
+            { question: "144. Чоловік 47р, катетер, Т 40.1, Грам+ коки, гамма-гемоліз:", options: { a: "S. aureus", b: "S. epidermidis", c: "Enterococcus" }, correct: ["b"] },
+            { question: "145. 24-р жінка, сухий кашель, підвищені холодові аглютиніни:", options: { a: "Legionella", b: "Mycoplasma pneumoniae" }, correct: ["b"] },
+            { question: "146. Емігрантка, макулопапульозний висип з обличчя, біль у суглобах:", options: { a: "Мононуклеоз", b: "Краснуха", c: "Кір" }, correct: ["b"] },
+            { question: "147. Орнітоз, антитіла до C. psitacci. Професія:", options: { a: "Флорист", b: "Птахівництво", c: "Скотобійня" }, correct: ["b"] },
+            { question: "148. СНІД, біле утворення на сітківці (ЦМВ):", options: { a: "Ацикловір", b: "Ганцикловір", c: "Зидовудин" }, correct: ["b"] },
+            { question: "149. Підліток з Африки, пухлина щелепи (Беркітта):", options: { a: "EBV", b: "HBV", c: "ВІЛ" }, correct: ["a"] },
+            { question: "150. COVID-19, Грам+ ланцетоподібні диплококи:", options: { a: "H. influenzae", b: "S. pneumoniae" }, correct: ["b"] },
+            { question: "151. Алкоголік, консолідація верхньої частки:", options: { a: "K. pneumoniae", b: "Legionella", c: "S. aureus" }, correct: ["a"] },
+            { question: "152. 17-р син, гавкаючий кашель. Родина вірусу (парагрип):", options: { a: "Picornavirus", b: "Paramyxovirus" }, correct: ["b"] },
+            { question: "153. 18-р жінка, пухирці на губах, ясна набряклі:", options: { a: "Coxsackie", b: "Herpes simplex 1" }, correct: ["b"] },
+            { question: "154. Висип після ампіциліну, спленомегалія, атипові лімфоцити:", options: { a: "ЦМВ", b: "Інфекційний мононуклеоз" }, correct: ["b"] },
+            { question: "155. СНІД, CD4 180. Безпечне щеплення:", options: { a: "БЦЖ", b: "Грип (інакт.)", c: "КПК" }, correct: ["b"] },
+            { question: "156. Студент, інтерстиціальне ущільнення, холодові аглютиніни:", options: { a: "Грип", b: "Mycoplasma pneumoniae" }, correct: ["b"] },
+            { question: "157. 35р, задишка, SaO2 92%, діабет. Антибіотики:", options: { a: "так, 2 преп.", b: "ні" }, correct: ["a"] },
+            { question: "158. 55р, алкоголік, інфільтрат нижньої частки:", options: { a: "K. pneumoniae", b: "S. pneumoniae" }, correct: ["a"] },
+            { question: "159. COVID-19, показ до госпіталізації (сатурація):", options: { a: "97%", b: "95%", c: "менше 92-94%" }, correct: ["c"] },
+            { question: "160. Висип везикули по ходу нерва, сильний біль:", options: { a: "Herpes Zoster", b: "Бешиха" }, correct: ["a"] },
+            { question: "161. Головний біль у лобі, біль при русі очей, зерниста енантема:", options: { a: "Грип", b: "Ку-гарячка" }, correct: ["a"] },
+            { question: "162. ХОЗЛ, імунопрофілактика:", options: { a: "Вакцинація пневмокок/грип", b: "БЦЖ" }, correct: ["a"] },
+            { question: "163. Вагітна, грип, загибель плода. Попередження:", options: { a: "Вакцинація", b: "Антибіотики" }, correct: ["a"] },
+            { question: "164. СЧВ, метилпреднізолон. Вакцинація грип:", options: { a: "Рекомендована", b: "Протипоказана" }, correct: ["a"] },
+            { question: "165. Лімфолейкемія, хіміотерапія. Вакцинація грип:", options: { a: "Через 4 тижні", b: "Під час курсу" }, correct: ["a"] },
+            { question: "166. Вагітна 12 тижнів, вада серця. Грип:", options: { a: "Інактивована вакцина", b: "Відкласти" }, correct: ["a"] },
+            { question: "167. ВІЛ, щеплення дифтерія/правець. Клас:", options: { a: "Анатоксини", b: "Живі" }, correct: ["a"] },
+            { question: "168. Кохлеарний імплант. Щеплення:", options: { a: "Пневмокок", b: "Поліомієліт" }, correct: ["a"] },
+            { question: "169. 43р, Т 39, герпес на губах, бронхіальне дихання справа:", options: { a: "S. pneumoniae", b: "Mycoplasma" }, correct: ["a"] },
+            { question: "170. Слабкість ніг після ГРЗ, тетрапарез (Гієна-Барре):", options: { a: "Реанімація", b: "Неврологія" }, correct: ["a"] },
+            { question: "171. Пухирці 2-3 мм на статевих губах:", options: { a: "Ацикловір", b: "Тетрациклін" }, correct: ["a"] },
+            { question: "172. Заходи при зростанні дифтерії:", options: { a: "Щеплення населення", b: "Госпіталізація" }, correct: ["a"] },
+            { question: "173. Вирішальне для діагнозу менінгіту:", options: { a: "Нейтрофільний плейоцитоз", b: "Менінгеальний синдром" }, correct: ["a"] },
+            { question: "174. Вимушене положення, ригідність м'язів. Причина:", options: { a: "Лікворна гіпертензія", b: "Гіпертермія" }, correct: ["a"] },
+            { question: "175. Дифтерія, плівки за межами мигдаликів. Механізм:", options: { a: "Екзотоксин", b: "Ендотоксин" }, correct: ["a"] },
+            { question: "176. Скільки негативних ПЛР для виписки COVID:", options: { a: "один", b: "не обов'язково (за клінікою)" }, correct: ["b"] },
+            { question: "177. Механізм COVID-19:", options: { a: "аерогенний", b: "контактний" }, correct: ["a", "b"] },
+            { question: "178. Механізм грипу:", options: { a: "аерогенний", b: "трансмісивний" }, correct: ["a"] },
+            { question: "179. Вчителька, 1 день лихоманки, астма. Препарат:", options: { a: "Озельтамівір", b: "Амізон" }, correct: ["a"] },
+            { question: "180. Алергія на яйця (кропив'янка). Вакцинація грип:", options: { a: "Інактивована вакцина", b: "Озельтамівір" }, correct: ["a"] },
+            { question: "181. 70р, Альцгеймер, покращення потім Т 39.8, кісти на РГ:", options: { a: "S. aureus (вторинна)", b: "ТБ" }, correct: ["a"] },
+            { question: "182. Хворий після вакцинації грипом. Чому:", options: { a: "Дрейф (мутації)", b: "Шифт" }, correct: ["a"] },
+            { question: "183. ХОЗЛ, кон'юнктивіт, ортоміксовірус. Механізм препарату:", options: { a: "Інгібування нейромінідази", b: "Протеаз" }, correct: ["a"] },
+            { question: "184. Круїз, діарея, марення, Na 125. Середовище (Легіонела):", options: { a: "Вугільний агар", b: "Шоколадний" }, correct: ["a"] }
         ];
+
+        // Додайте питання 1-120 з попереднього повідомлення перед цим списком у свій файл.
 
         let currentQ = 0;
         let score = 0;
@@ -283,7 +354,6 @@
 
         function selectOpt(item, key, type) {
             if (isAnswered) return;
-            
             if (type === 'radio') {
                 userSelect = [key];
                 document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
@@ -365,7 +435,6 @@
                 });
             }
         }
-
         loadQ();
     </script>
 </body>
